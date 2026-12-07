@@ -63,6 +63,8 @@ button { font: inherit; }
 }
 
 .brand-mark.small { width: 31px; height: 31px; border-radius: 10px; font-size: 19px; }
+.page-context { display: flex; align-items: center; gap: 9px; color: #788593; font-size: 12px; }
+.page-context span { color: #bdc5cc; }
 
 .card {
   width: min(100%, 460px);
@@ -142,25 +144,25 @@ h1 {
 .auth-switch { margin: 21px 0 0; color: #798592; font-size: 12px; }
 .auth-switch button { padding: 0; border: 0; background: transparent; color: #3478d4; cursor: pointer; font: inherit; font-weight: 700; }
 .auth-switch button:hover { color: #205da9; text-decoration: underline; }
-.button-quiet {
-  min-height: 38px;
-  padding: 0 15px;
-  border: 1px solid transparent;
-  background: transparent;
-  color: #637181;
-  font-size: 13px;
-}
-.button-quiet:hover { border-color: #e3e8ed; background: #fff; }
-.profile-card { margin-top: auto; margin-bottom: auto; padding-top: 42px; padding-bottom: 36px; }
+.profile-card { width: min(100%, 560px); margin-top: auto; margin-bottom: auto; padding: 38px 40px 32px; }
 .profile-card .intro { margin-bottom: 24px; }
-.profile-details { padding: 24px 20px 20px; border: 1px solid #e9edf1; border-radius: 15px; background: #fbfcfd; text-align: left; }
+.account-dashboard { text-align: left; }
+.account-summary { display: flex; align-items: center; gap: 17px; padding: 16px; border: 1px solid #e8edf2; border-radius: 13px; background: #f8faff; }
+.account-summary .avatar-wrap { width: 64px; height: 64px; flex: none; margin: 0; }
+.account-summary .avatar { width: 64px; height: 64px; }
+.account-summary-copy { min-width: 0; display: grid; gap: 5px; }
+.account-summary-copy strong { overflow-wrap: anywhere; color: #263440; font-family: Manrope, sans-serif; font-size: 15px; }
+.account-summary-copy span { color: #82909d; font-size: 12px; }
+.details-heading { margin: 23px 0 10px; color: #354351; font-size: 14px; font-weight: 600; }
+.profile-table { width: 100%; border: 1px solid #e7ebef; border-collapse: separate; border-spacing: 0; border-radius: 11px; overflow: hidden; background: #fff; font-size: 12px; }
+.profile-table th, .profile-table td { padding: 12px 13px; border-bottom: 1px solid #e9edf1; text-align: left; vertical-align: top; }
+.profile-table tr:last-child th, .profile-table tr:last-child td { border-bottom: 0; }
+.profile-table th { width: 36%; background: #f7f9fb; color: #526170; font-weight: 600; }
+.profile-table td { overflow-wrap: anywhere; color: #344250; }
 .avatar-wrap { position: relative; width: 78px; height: 78px; margin: 0 auto 23px; }
 .avatar { width: 78px; height: 78px; display: block; border: 3px solid white; border-radius: 50%; object-fit: cover; box-shadow: 0 2px 12px rgba(25, 45, 64, .13); }
 .avatar-fallback { display: grid; place-items: center; background: #e8f0fe; color: #3974d4; font-size: 31px; font-weight: 600; }
 .online-dot { position: absolute; right: 3px; bottom: 3px; width: 15px; height: 15px; border: 3px solid white; border-radius: 50%; background: #42b883; }
-.detail-row { padding: 13px 0; border-top: 1px solid #edf0f3; }
-.detail-label { display: block; margin-bottom: 5px; color: #8995a1; font-size: 10px; font-weight: 700; letter-spacing: .9px; text-transform: uppercase; }
-.detail-row strong { overflow-wrap: anywhere; color: #263440; font-size: 13px; font-weight: 600; }
 .saved-badge { display: flex; align-items: center; justify-content: center; gap: 7px; margin-top: 10px; padding: 9px; border-radius: 8px; background: #eff8f2; color: #358354; font-size: 11px; font-weight: 600; }
 .saved-badge span { font-size: 13px; }
 .button-outline { width: 100%; margin-top: 18px; border: 1px solid #e1e6eb; background: #fff; color: #4c5a68; }
@@ -183,7 +185,9 @@ h1 {
   .page-shell { padding: 17px 16px 14px; }
   .card { padding: 38px 25px; border-radius: 18px; }
   .welcome-card { padding-top: 42px; padding-bottom: 36px; }
-  .profile-card { padding-top: 36px; padding-bottom: 28px; }
+  .profile-card { padding: 34px 22px 26px; }
+  .profile-table th, .profile-table td { padding: 11px 9px; }
+  .profile-table th { width: 39%; }
   .page-footer { padding-top: 14px; font-size: 10px; }
 }
 

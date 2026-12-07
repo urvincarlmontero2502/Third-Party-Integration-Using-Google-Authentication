@@ -44,6 +44,16 @@ function getAccountProfile(user: User) {
   };
 }
 
+function formatCreatedAt(value: string) {
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "Not available";
+
+  return new Intl.DateTimeFormat(undefined, {
+    dateStyle: "medium",
+    timeStyle: "short",
+  }).format(date);
+}
+
 export default function App() {
   const [session, setSession] = useState<Session | null>(null);
   const [profile, setProfile] = useState<Profile | null>(null);
@@ -115,8 +125,8 @@ export default function App() {
         if (active) {
           setError(
             cause instanceof Error
-              ? `Could not save your Google profile: ${cause.message}`
-              : "Could not save your Google profile.",
+              ? `Could not save your profile: ${cause.message}`
+              : "Could not save your profile.",
           );
         }
       } finally {
@@ -229,11 +239,7 @@ export default function App() {
           <span className="brand-mark small" aria-hidden="true">G</span>
           <span>Google Profile</span>
         </a>
-        {session && (
-          <button className="button button-quiet" onClick={signOut} disabled={busy}>
-            {busy ? "Please wait..." : "Log out"}
-          </button>
-        )}
+        {session && <span className="page-context">Home <span aria-hidden="true">/</span> Profile</span>}
       </header>
 
       <section className={`card ${session ? "profile-card" : "welcome-card"}`}>
@@ -333,49 +339,64 @@ export default function App() {
           </>
         ) : (
           <>
-            <p className="eyebrow">You’re signed in</p>
+            <p className="eyebrow">Account dashboard</p>
             <h1>Welcome{profile?.full_name ? `, ${profile.full_name.split(" ")[0]}` : ""}.</h1>
-            <p className="muted intro">
-              Your account information is connected and saved.
-            </p>
+            <p className="muted intro">Here are your account details.</p>
             {busy && !profile ? (
-              <div className="loading-state" role="status">Saving your profile…</div>
+              <div className="loading-state" role="status">Loading your profile…</div>
             ) : profile ? (
-              <div className="profile-details">
-                <div className="avatar-wrap">
-                  {profile.profile_picture ? (
-                    <img
-                      className="avatar"
-                      src={profile.profile_picture}
-                      alt={`${profile.full_name}'s profile`}
-                      referrerPolicy="no-referrer"
-                    />
-                  ) : (
-                    <div className="avatar avatar-fallback" aria-label="No profile picture">
-                      {profile.full_name.charAt(0).toUpperCase()}
-                    </div>
-                  )}
-                  <span className="online-dot" aria-label="Signed in" />
+              <div className="account-dashboard">
+                <div className="account-summary">
+                  <div className="avatar-wrap">
+                    {profile.profile_picture ? (
+                      <img
+                        className="avatar"
+                        src={profile.profile_picture}
+                        alt={`${profile.full_name}'s profile`}
+                        referrerPolicy="no-referrer"
+                      />
+                    ) : (
+                      <div className="avatar avatar-fallback" role="img" aria-label="No profile picture">
+                        {profile.full_name.charAt(0).toUpperCase()}
+                      </div>
+                    )}
+                    <span className="online-dot" aria-label="Signed in" />
+                  </div>
+                  <div className="account-summary-copy">
+                    <strong>{profile.full_name}</strong>
+                    <span>{profile.google_id ? "Google account" : "Email account"}</span>
+                  </div>
                 </div>
-                <div className="detail-row">
-                  <span className="detail-label">Full name</span>
-                  <strong>{profile.full_name}</strong>
-                </div>
-                <div className="detail-row">
-                  <span className="detail-label">Email address</span>
-                  <strong>{profile.email}</strong>
-                </div>
+                <div className="details-heading">User details</div>
+                <table className="profile-table">
+                  <tbody>
+                    <tr>
+                      <th scope="row">Name</th>
+                      <td>{profile.full_name}</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Email</th>
+                      <td>{profile.email}</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Google ID</th>
+                      <td>{profile.google_id ?? "Email account"}</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Account created</th>
+                      <td>{formatCreatedAt(profile.created_at)}</td>
+                    </tr>
+                  </tbody>
+                </table>
                 <div className="saved-badge">
                   <span aria-hidden="true">✓</span> Saved to PostgreSQL
                 </div>
               </div>
             ) : (
-              <button className="button button-google" onClick={() => void signIn()} disabled={busy}>
-                Retry Google sign-in
-              </button>
+              <div className="loading-state">Your profile details are unavailable.</div>
             )}
             <button className="button button-outline" onClick={signOut} disabled={busy}>
-              Log out
+              {busy ? "Please wait..." : "Log out"}
             </button>
           </>
         )}
