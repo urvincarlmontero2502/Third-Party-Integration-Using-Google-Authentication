@@ -249,11 +249,6 @@ export default function App() {
                 ? "Choose a sign-in method to continue to your profile."
                 : "Create an account with your email, or continue with Google."}
             </p>
-            <button className="button button-google" onClick={signIn} disabled={busy || loading}>
-              <GoogleIcon />
-              <span>{busy ? "Connecting..." : "Continue with Google"}</span>
-            </button>
-            <div className="auth-divider"><span>or continue with email</span></div>
             <form className="auth-form" onSubmit={submitEmailAuth}>
               {authMode === "signup" && (
                 <label className="form-field">
@@ -316,6 +311,11 @@ export default function App() {
                     : "Create account"}
               </button>
             </form>
+            <div className="auth-divider"><span>or</span></div>
+            <button className="button button-google" onClick={signIn} disabled={busy || loading}>
+              <GoogleIcon />
+              <span>{busy ? "Connecting..." : "Continue with Google"}</span>
+            </button>
             <p className="auth-switch">
               {authMode === "signin" ? "Don’t have an account?" : "Already have an account?"}{" "}
               <button
