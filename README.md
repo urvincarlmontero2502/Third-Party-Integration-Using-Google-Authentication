@@ -1,13 +1,13 @@
 # Google Profile
 
-A small Google OAuth 2.0 sign-in app built with React, Vite, and Supabase. Supabase Auth handles Google sign-in, and the app stores each authenticated user's Google account ID, name, email, and profile-picture URL in Supabase PostgreSQL. The profile row is upserted by the unique Google ID, so repeat sign-ins update the existing row rather than creating duplicates. Row-level security lets each signed-in user access only their own row.
+A small account sign-in app built with React, Vite, and Supabase. Users can create an account or sign in with email and password, or use Google OAuth 2.0. The app stores each authenticated user's name, email, and profile-picture URL in Supabase PostgreSQL, along with their Google account ID when they use Google. Profiles are upserted by the Supabase Auth user ID, preventing duplicate rows. Row-level security lets each signed-in user access only their own row.
 
 ## Run locally
 
 1. Install Node.js 20 or newer.
 2. Copy `.env.example` to `.env.local` and set your Supabase project URL and anon/publishable key.
-3. Apply `supabase/migrations/20261207000000_create_google_profiles.sql` in the Supabase SQL Editor.
-4. Configure Google sign-in in Supabase (steps below).
+3. Apply the SQL migrations in `supabase/migrations/` in filename order using the Supabase SQL Editor.
+4. Configure email authentication and Google sign-in in Supabase (steps below).
 5. Run `npm install` and `npm run dev`, then open the local URL printed by Vite.
 
 ## Configure Google sign-in
@@ -19,6 +19,8 @@ A small Google OAuth 2.0 sign-in app built with React, Vite, and Supabase. Supab
 5. Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` in `.env.local`. The anon key is intended for browser use; never put the Google client secret or a Supabase service-role key in the frontend.
 
 Supabase Auth redirects back to the app after Google verifies the user. The app reads the authenticated Google identity, then upserts the profile in `google_profiles`. The migration enables RLS and restricts reads/writes to the matching Supabase Auth user.
+
+Email/password account creation and sign-in use Supabase Auth directly. If email confirmation is enabled in Supabase, new users must follow the confirmation link before they can sign in. Email-only accounts are saved in the same profile table with a null `google_id`.
 
 ## Deploy to Vercel
 
